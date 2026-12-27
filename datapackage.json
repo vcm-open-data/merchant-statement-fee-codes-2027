@@ -1,0 +1,35 @@
+{
+  "profile": "tabular-data-package",
+  "name": "merchant-statement-fee-codes-2027",
+  "title": "Merchant Credit Card Statement Fee Codes & Junk-Fee Taxonomy (2027)",
+  "description": "Classification of 20 cryptic merchant processing statement abbreviations (NABU, APF, FANF, PCI non-compliance, Regulatory Product Fee) separating real Visa/Mastercard passthroughs from negotiable junk fees.",
+  "homepage": "https://swipespreads.com/fees/",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "VCM Research Desk (SwipeSpreads.com)",
+      "role": "publisher",
+      "path": "https://swipespreads.com/fees/"
+    }
+  ],
+  "resources": [
+    {
+      "name": "merchant_statement_fees_2027",
+      "path": "merchant_statement_fees_2027.csv",
+      "format": "csv",
+      "mediatype": "text/csv"
+    },
+    {
+      "name": "merchant_statement_fees_2027",
+      "path": "merchant_statement_fees_2027.json",
+      "format": "json",
+      "mediatype": "application/json"
+    }
+  ]
+}

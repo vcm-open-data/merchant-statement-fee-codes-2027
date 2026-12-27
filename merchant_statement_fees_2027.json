@@ -1,0 +1,198 @@
+{
+  "source": "https://swipespreads.com/fees/",
+  "verified_date": "2026-12-27",
+  "durbin_reg_ii_2027": {
+    "current_checkout_cap_in_force": "$0.21 base + 0.05% ad valorem (+ $0.01 fraud-prevention adjustment = $0.22 + 0.05% for covered issuers >= $10B assets)",
+    "oct_2023_fed_nprm_proposed_cap": "$0.144 base + 0.04% ad valorem (+ $0.013 fraud-prevention adjustment) \u2014 NEVER FINALIZED OR IMPLEMENTED",
+    "landmark_court_ruling": {
+      "case": "Corner Post, Inc. v. Board of Governors of the Federal Reserve System",
+      "court": "U.S. Court of Appeals for the Eighth Circuit",
+      "decision_date": "2026-10-26",
+      "holding": "Unanimously affirmed lower court vacatur of Regulation II's debit interchange cap, ruling the Federal Reserve exceeded statutory Durbin Amendment authority by including non-transaction-specific fixed costs rather than strictly incremental/marginal transaction costs.",
+      "dec_2026_procedural_status": "Federal Reserve / banking trade groups pursued rehearing en banc in Dec 2026; appellate mandate is STAYED pending post-decision proceedings. Therefore, the existing $0.21 + 0.05% (+$0.01 fraud) cap remains provisionally in effect at checkout entering Jan 1, 2027 until the mandate issues and the Fed promulgates a strictly incremental-cost replacement rule."
+    },
+    "official_url": "https://www.federalreserve.gov/paymentsystems/regii-about.htm"
+  },
+  "fees": [
+    {
+      "id": 1,
+      "line_item": "NABU (Mastercard Network Access and Brand Usage Fee)",
+      "classification": "REAL_CARD_NETWORK_PASSTHROUGH",
+      "official_definition": "Fixed per-authorization network access fee assessed by Mastercard on every U.S. credit and debit authorization message (including declines/reversals proportionally).",
+      "wholesale_rate": "$0.0195 per domestic auth; ~$0.0295 per interregional/cross-border auth",
+      "typical_processor_billed_range": "$0.0195 (pass-through) up to $0.03\u2013$0.05 if padded",
+      "audit_action": "Verify exact $0.0195 domestic pass-through; challenge any markup above published Mastercard NABU."
+    },
+    {
+      "id": 2,
+      "line_item": "APF (Visa Acquirer Processing Fee)",
+      "classification": "REAL_CARD_NETWORK_PASSTHROUGH",
+      "official_definition": "Fixed per-authorization routing fee assessed by Visa on every U.S.-acquired authorization message processed through VisaNet.",
+      "wholesale_rate": "$0.0195 per credit auth; $0.0155 per signature/non-PIN debit auth",
+      "typical_processor_billed_range": "$0.0155\u2013$0.0195 (pass-through); watch for bundled inflation",
+      "audit_action": "Verify split between credit ($0.0195) and debit ($0.0155); never pay more than Visa published rate."
+    },
+    {
+      "id": 3,
+      "line_item": "Kilobyte Fee (MC KB TRAN / Visa Base II Clearing Fee)",
+      "classification": "REAL_CARD_NETWORK_PASSTHROUGH",
+      "official_definition": "Fractional per-settlement data payload & file transmission clearing fee charged by Mastercard (Kilobyte Access Fee) and Visa (Base II transmission fee).",
+      "wholesale_rate": "Mastercard ~$0.0035 per settlement transaction (Visa Base II ~$0.0018\u2013$0.0025 per settled item)",
+      "typical_processor_billed_range": "$0.002\u2013$0.004 pass-through (watch for processors inflating to $0.01\u2013$0.03)",
+      "audit_action": "Confirm sub-half-cent pass-through; flag immediately if billed above $0.004/tx."
+    },
+    {
+      "id": 4,
+      "line_item": "FANF (Visa Fixed Acquirer Network Fee)",
+      "classification": "REAL_CARD_NETWORK_PASSTHROUGH",
+      "official_definition": "Monthly flat network fee assessed by Visa per EIN based on physical location count (Card-Present Tables 1A/1B) or gross monthly Visa volume (Card-Not-Present / E-commerce).",
+      "wholesale_rate": "$0.00 if <$200/mo Visa volume; Card-Present Table 1B starts at $2.00/mo (1\u20133 locations), $2.90/mo (4\u201310), $4.00/mo (11\u201350), $6.00/mo (51\u2013100) up to $65/loc (>4,000); Table 1A high-volume MCCs start at $2.90/mo; CNP scales by monthly Visa gross volume.",
+      "typical_processor_billed_range": "$2.00\u2013$15.00/mo for small merchants (varies sharply for high-volume CNP)",
+      "audit_action": "Verify MCC table (1A vs 1B vs CNP) and exact location count; processors sometimes misclassify small CP merchants into higher CNP tiers."
+    },
+    {
+      "id": 5,
+      "line_item": "Acquirer Brand Volume / Network Assessment Fee",
+      "classification": "REAL_CARD_NETWORK_PASSTHROUGH",
+      "official_definition": "Percentage dues paid directly to Visa and Mastercard on gross settled sales volume to fund network rails and brand infrastructure.",
+      "wholesale_rate": "Visa Credit: 0.14%; Visa Consumer Debit: 0.13%; Mastercard: 0.1375% on tickets <$1,000 (drops to ~0.01% on portion >=$1,000 for large-ticket volume tiers).",
+      "typical_processor_billed_range": "0.13%\u20130.14% true wholesale (some processors bundle/pad to 0.18%\u20130.25%)",
+      "audit_action": "Cross-check exact percentages (0.14% Visa credit, 0.13% Visa debit, 0.1375% MC) against total brand sales volume."
+    },
+    {
+      "id": 6,
+      "line_item": "Cross-Border Assessment (Visa ISA / Mastercard Cross-Border)",
+      "classification": "REAL_CARD_NETWORK_PASSTHROUGH",
+      "official_definition": "Additional percentage assessment levied when the cardholder's issuing bank is domiciled outside the U.S. acquiring country.",
+      "wholesale_rate": "Visa International Service Assessment (ISA): 0.40%\u20130.60%+ (USD vs non-USD); Mastercard Cross-Border: 0.60% (USD settled) / 1.00% (non-USD settled) + International Acquirer Fee (~0.45% Visa IAF where applicable).",
+      "typical_processor_billed_range": "0.60%\u20131.40% combined wholesale (up to 2.0%+ if processor adds FX/international markup)",
+      "audit_action": "Confirm applied ONLY to foreign-issued BINs, not domestic cards."
+    },
+    {
+      "id": 7,
+      "line_item": "PCI Compliance / Non-Compliance Fee",
+      "classification": "NEGOTIABLE_PROCESSOR_FEE",
+      "official_definition": "Processor-billed monthly or annual fee for PCI-DSS portal/SAQ administration, plus punitive monthly Non-Compliance penalties if the annual Self-Assessment Questionnaire (SAQ) isn't filed.",
+      "wholesale_rate": "$0.00 (Card brands do not bill small merchants directly for PCI SAQ portals)",
+      "typical_processor_billed_range": "Compliance: $5\u2013$15/mo ($79\u2013$149/yr); Non-Compliance penalty: $20\u2013$49/mo",
+      "audit_action": "Complete annual SAQ immediately to kill $20\u2013$49/mo non-compliance fees; negotiate ongoing PCI program fee down to $0\u2013$5/mo."
+    },
+    {
+      "id": 8,
+      "line_item": "Batch Header Fee (Daily Settlement Fee)",
+      "classification": "NEGOTIABLE_PROCESSOR_FEE",
+      "official_definition": "Per-settlement fee charged by the processor each time a terminal or gateway closes a daily batch to deposit funds.",
+      "wholesale_rate": "$0.00 (Internal processor/gateway settlement cost is fractions of a cent)",
+      "typical_processor_billed_range": "$0.10\u2013$0.25 per closed batch ($3\u2013$8/mo if settled once daily)",
+      "audit_action": "Settle once per day (not multiple times); negotiate down to $0.00\u2013$0.10/batch."
+    },
+    {
+      "id": 9,
+      "line_item": "Statement Fee (Monthly Account / Paper Statement Fee)",
+      "classification": "NEGOTIABLE_PROCESSOR_FEE",
+      "official_definition": "Recurring monthly administrative fee for generating and providing a monthly merchant processing statement.",
+      "wholesale_rate": "$0.00",
+      "typical_processor_billed_range": "$5.00\u2013$15.00/month",
+      "audit_action": "Switch to paperless online statements and demand full waiver to $0/mo."
+    },
+    {
+      "id": 10,
+      "line_item": "Monthly Minimum Fee",
+      "classification": "NEGOTIABLE_PROCESSOR_FEE",
+      "official_definition": "Floor guarantee requiring the merchant to pay the shortfall if processor markup revenue falls below a contractual monthly threshold.",
+      "wholesale_rate": "$0.00",
+      "typical_processor_billed_range": "$15\u2013$25/month threshold (only triggers during slow/seasonal months)",
+      "audit_action": "Request $0 monthly minimum for seasonal businesses or low-volume secondary MIDs."
+    },
+    {
+      "id": 11,
+      "line_item": "Voice Auth / AVS (Address Verification) Fee",
+      "classification": "NEGOTIABLE_PROCESSOR_FEE",
+      "official_definition": "Per-transaction gateway/processor fee for Address Verification System (AVS) ZIP/street checks on CNP sales, or operator-assisted Voice Authorizations.",
+      "wholesale_rate": "AVS wholesale: $0.001\u2013$0.005 (often bundled in gateway); Voice Auth: ~$0.65\u2013$0.95",
+      "typical_processor_billed_range": "AVS: $0.01\u2013$0.05/tx; Voice Auth: $0.75\u2013$2.50/call",
+      "audit_action": "Bundle AVS into gateway/per-item markup at $0.00\u2013$0.01; avoid legacy phone voice auths."
+    },
+    {
+      "id": 12,
+      "line_item": "Chargeback / Retrieval Fee",
+      "classification": "NEGOTIABLE_PROCESSOR_FEE",
+      "official_definition": "Administrative fee charged by the acquirer/processor whenever a cardholder initiates a dispute (chargeback) or document retrieval request, win or lose.",
+      "wholesale_rate": "Network arbitration/case handling cost varies; acquirer operational cost ~$5\u2013$10",
+      "typical_processor_billed_range": "$20\u2013$50 per chargeback; $5\u2013$15 per retrieval",
+      "audit_action": "Negotiate down to $15\u2013$20 per dispute for low-chargeback merchants; enroll in Visa RDR / Verifi or Ethoca alerts."
+    },
+    {
+      "id": 13,
+      "line_item": "Annual Membership / Account Maintenance Fee",
+      "classification": "NEGOTIABLE_PROCESSOR_FEE",
+      "official_definition": "Once-a-year processor account renewal or maintenance surcharge billed regardless of volume.",
+      "wholesale_rate": "$0.00",
+      "typical_processor_billed_range": "$49\u2013$199/year",
+      "audit_action": "Refuse upfront in contract redlines or request full annual credit upon renewal."
+    },
+    {
+      "id": 14,
+      "line_item": "Early Termination Fee (ETF) / Liquidated Damages",
+      "classification": "NEGOTIABLE_PROCESSOR_FEE",
+      "official_definition": "Contractual cancellation penalty (flat fee or remaining monthly average profit \u00d7 remaining months) for closing a merchant account before a 1\u20133 year auto-renewing term ends.",
+      "wholesale_rate": "$0.00",
+      "typical_processor_billed_range": "$295\u2013$595 flat ETF, or thousands under predatory 'liquidated damages' clauses",
+      "audit_action": "Insist on month-to-month terms with $0 ETF before signing; never sign liquidated damages clauses."
+    },
+    {
+      "id": 15,
+      "line_item": "Equipment Lease (Non-Cancelable Terminal Lease)",
+      "classification": "NEGOTIABLE_PROCESSOR_FEE",
+      "official_definition": "Third-party 36\u201348 month non-cancelable financing lease for a $200\u2013$400 credit card terminal sold by ISOs at $39\u2013$99/month ($1,800\u2013$4,500+ total).",
+      "wholesale_rate": "Outright terminal hardware purchase: $150\u2013$400 one-time",
+      "typical_processor_billed_range": "$39\u2013$99/month \u00d7 48 months",
+      "audit_action": "NEVER lease POS terminals; buy hardware outright unlocked or use processor free-placement/loaner terms."
+    },
+    {
+      "id": 16,
+      "line_item": "Next-Day / Fast Funding Fee",
+      "classification": "NEGOTIABLE_PROCESSOR_FEE",
+      "official_definition": "Fee charged to shorten batch deposit settlement from 48-hour ACH to next-business-day or same-day instant payouts.",
+      "wholesale_rate": "Standard next-day ACH cutoff cost is ~$0.00 for established merchants; instant push-to-card rails cost ~0.25%\u20130.50%",
+      "typical_processor_billed_range": "$10\u2013$25/mo flat OR 0.25%\u20131.50% per instant payout",
+      "audit_action": "Demand free standard next-day funding (standard at competitive Interchange-Plus acquirers)."
+    },
+    {
+      "id": 17,
+      "line_item": "Regulatory Product Fee (Compliance / Network Oversight Fee)",
+      "classification": "PURE_JUNK_MARKUP",
+      "official_definition": "Official-sounding bogus processor junk fee invented to imply a government or card-network mandate; 100% retained as processor profit.",
+      "wholesale_rate": "$0.00 (No government agency or card network charges a 'Regulatory Product Fee')",
+      "typical_processor_billed_range": "$4.95\u2013$19.95/month or $59\u2013$129/year",
+      "audit_action": "Flag as pure junk markup and demand immediate permanent removal + retroactive credit."
+    },
+    {
+      "id": 18,
+      "line_item": "IRS 1099-K / TIN Verification / IRS Reporting Fee",
+      "classification": "PURE_JUNK_MARKUP",
+      "official_definition": "Processor surcharge disguised as a federal tax cost for filing Form 1099-K or matching a merchant's EIN/TIN.",
+      "wholesale_rate": "$0.00 (The IRS charges $0 to e-file Form 1099-K or validate TINs via IRS TIN Matching)",
+      "typical_processor_billed_range": "$25\u2013$99/year or $2.95\u2013$9.95/month",
+      "audit_action": "Challenge immediately as fabricated government pass-through; demand $0 removal."
+    },
+    {
+      "id": 19,
+      "line_item": "Non-Qualified / Mid-Qualified Downgrade Surcharge (Tiered Pricing)",
+      "classification": "PURE_JUNK_MARKUP",
+      "official_definition": "Artificial surcharge bucket used in opaque 'Tiered' pricing where rewards, corporate, or keyed cards are lumped into inflated 'Mid-Qual' (+0.75%\u20131.25%) or 'Non-Qual' (+1.50%\u20132.50%) markups far exceeding actual interchange deltas.",
+      "wholesale_rate": "$0.00 (True interchange varies by ~0.20%\u20130.80% across tiers, never by opaque flat downgrade buckets)",
+      "typical_processor_billed_range": "+0.75% to +2.50% hidden spread above true wholesale interchange",
+      "audit_action": "Eliminate tiered pricing completely; switch to transparent Interchange-Plus with Level 2/3 & CEDP optimization."
+    },
+    {
+      "id": 20,
+      "line_item": "Interchange Padding (Inflated Pass-Through Rates)",
+      "classification": "PURE_JUNK_MARKUP",
+      "official_definition": "Predatory practice where a processor claims 'Interchange-Plus' pricing but silently adds 0.05%\u20130.35% or $0.02\u2013$0.10 directly onto published Visa/Mastercard interchange and assessment lines (e.g., billing Visa Assessment at 0.19% instead of 0.14%, or Regulated Debit at 0.35%+$0.25 instead of 0.05%+$0.21).",
+      "wholesale_rate": "$0.00 above official Visa/Mastercard published tables",
+      "typical_processor_billed_range": "+0.05%\u20130.35% and +$0.02\u2013$0.10 covertly baked into 'wholesale' lines",
+      "audit_action": "Audit every interchange & assessment line item against published Visa (Oct 2026) and Mastercard schedules; demand strict zero-padding contract language."
+    }
+  ]
+}
