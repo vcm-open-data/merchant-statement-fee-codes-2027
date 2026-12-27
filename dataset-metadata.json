@@ -1,6 +1,6 @@
 {
   "title": "Merchant Credit Card Statement Fee Codes & Junk-Fe",
-  "id": "<YOUR_KAGGLE_SLUG>/merchant-statement-fee-codes-2027",
+  "id": "vcmopendata/merchant-statement-fee-codes-2027",
   "subtitle": "Classification of 20 cryptic merchant processing statement abbreviations (NABU, ",
   "description": "Classification of 20 cryptic merchant processing statement abbreviations (NABU, APF, FANF, PCI non-compliance, Regulatory Product Fee) separating real Visa/Mastercard passthroughs from negotiable junk fees.\n\nMaintained by VCM Research Desk. Live interactive terminal and auto-updating calculator: https://swipespreads.com/fees/",
   "isPrivate": false,
