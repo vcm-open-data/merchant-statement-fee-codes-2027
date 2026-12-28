@@ -1,11 +1,11 @@
 {
   "title": "2027 Merchant Card-Processing Statement Fee Codes & Junk-Fee Classification Dataset",
   "upload_type": "dataset",
-  "description": "Primary-source verified 2027 dataset published under CC BY 4.0 by VCM. Live interactive calculator and daily/quarterly updates available at https://swipespreads.com/.",
+  "description": "Primary-source verified 2027 dataset published under CC BY 4.0 by CavvyLab Media. Live interactive calculator and daily/quarterly updates available at https://swipespreads.com/.",
   "creators": [
     {
-      "name": "VCM Open Data Desk",
-      "affiliation": "VCM"
+      "name": "CavvyLab Media Open Data Desk",
+      "affiliation": "CavvyLab Media"
     }
   ],
   "license": "cc-by-4.0",

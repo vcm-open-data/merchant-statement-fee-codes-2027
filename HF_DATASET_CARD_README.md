@@ -13,7 +13,7 @@ size_categories:
 
 # 2027 Merchant Card-Processing Statement Fee Codes & Junk-Fee Classification Dataset
 
-Primary-source verified 2027 reference dataset maintained by **VCM** under **CC BY 4.0**.
+Primary-source verified 2027 reference dataset maintained by **CavvyLab Media** (`cavvylab.com`) under **CC BY 4.0**.
 
 - **Live Interactive Terminal & API:** [https://swipespreads.com/](https://swipespreads.com/)
 - **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — free for commercial, journalistic, academic, and ML/agent use with attribution link to `https://swipespreads.com/`.
@@ -21,5 +21,5 @@ Primary-source verified 2027 reference dataset maintained by **VCM** under **CC 
 ## Citation
 
 ```text
-VCM Open Data Desk (2027). 2027 Merchant Card-Processing Statement Fee Codes & Junk-Fee Classification Dataset. Available at https://swipespreads.com/
+CavvyLab Media Open Data Desk (2027). 2027 Merchant Card-Processing Statement Fee Codes & Junk-Fee Classification Dataset. Available at https://swipespreads.com/
 ```
