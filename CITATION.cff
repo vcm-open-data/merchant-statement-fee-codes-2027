@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "2027 Merchant Card-Processing Statement Fee Codes & Junk-Fee Classification Dataset"
+message: "If you use this dataset in reporting, software, or research, please cite it using the metadata below."
+type: dataset
+authors:
+  - name: "VCM Open Data Desk"
+version: "2027.1"
+date-released: "2026-12-28"
+license: "CC-BY-4.0"
+url: "https://swipespreads.com/"
